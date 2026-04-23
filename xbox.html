@@ -1,0 +1,13 @@
+html<!DOCTYPE html>
+<html>
+<body>
+<pre id="out">checking...</pre>
+<script>
+if(typeof window.xoox !== 'undefined'){
+  document.getElementById('out').innerText = 'XOOX FOUND: ' + window.xoox.getParams();
+} else {
+  document.getElementById('out').innerText = 'XOOX NOT FOUND';
+}
+</script>
+</body>
+</html>
